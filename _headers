@@ -1,0 +1,21 @@
+# Artwork filenames are stable. Cache them for a day, then revalidate in the
+# background while serving the cached copy for up to a week.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/assets-m/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Vite emits content-hashed bundles, so they can be cached indefinitely.
+# Keep this block after /assets/* for Pages (file order); Workers applies
+# matching rules alphabetically, which also evaluates /assets/* first.
+/assets/index-*
+  ! Cache-Control
+  Cache-Control: public, max-age=31556952, immutable
+
+# Service worker must always revalidate so new game builds reach installed PWAs promptly
+/sw.js
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600
